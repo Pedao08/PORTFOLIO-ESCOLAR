@@ -63,6 +63,73 @@ body::before {
         0 0 0 6px rgba(217, 4, 41, 0.3),
         0 30px 70px rgba(0, 0, 0, 0.7);
     z-index: 2;
+    transform-origin: top center;
+}
+
+/* fio de teia preso ao card */
+.center::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 4px);
+    width: 3px;
+    height: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.35));
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
+    transform: translateX(-50%);
+    opacity: 0;
+}
+
+.center.saindo-teia {
+    animation: puxarTeia 1.1s cubic-bezier(.55, .03, .85, .36) forwards;
+}
+
+.center.saindo-teia::before {
+    opacity: 1;
+    animation: fioTeia 1.1s cubic-bezier(.55, .03, .85, .36) forwards;
+}
+
+body.saindo-teia-page {
+    overflow: hidden;
+}
+
+body.saindo-teia-page::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 22, 48, 0);
+    pointer-events: none;
+    z-index: 1;
+    animation: escurecerSaida 1.1s ease forwards;
+}
+
+@keyframes puxarTeia {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    20% {
+        transform: translate(-50%, -48%) rotate(-2deg) scale(1.01);
+    }
+    45% {
+        transform: translate(-50%, -58%) rotate(2deg) scale(0.99);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -170vh) rotate(5deg) scale(0.88);
+        opacity: 0;
+    }
+}
+
+@keyframes fioTeia {
+    0% { height: 0; opacity: 0; }
+    20% { height: 55vh; opacity: 1; }
+    100% { height: 170vh; opacity: 1; }
+}
+
+@keyframes escurecerSaida {
+    0% { background: rgba(8, 22, 48, 0); }
+    100% { background: rgba(8, 22, 48, 0.18); }
 }
 
 /* ==========================================================

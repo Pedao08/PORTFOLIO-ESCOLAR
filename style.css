@@ -399,6 +399,66 @@ footer::before {
     color: #b9c2d9;
 }
 
+.link-referencias {
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.65);
+    text-underline-offset: 4px;
+    transition: color 0.25s ease, text-decoration-color 0.25s ease;
+}
+
+.link-referencias:hover {
+    color: #ffe066;
+    text-decoration-color: #ffe066;
+}
+
+
+/* ==========================================================
+   ENTRADA PÓS-LOGIN (TEIA)
+   ========================================================== */
+
+body.entrada-teia-home::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.08), transparent 45%),
+        linear-gradient(180deg, rgba(8, 22, 48, 0.35), rgba(8, 22, 48, 0));
+    pointer-events: none;
+    z-index: 9998;
+    animation: overlayEntradaTeia 1s ease forwards;
+}
+
+body.entrada-teia-home nav,
+body.entrada-teia-home header,
+body.entrada-teia-home main,
+body.entrada-teia-home footer {
+    animation: revelarHomeTeia 0.9s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+body.entrada-teia-home header { animation-delay: 0.05s; }
+body.entrada-teia-home main { animation-delay: 0.12s; }
+body.entrada-teia-home footer { animation-delay: 0.2s; }
+
+@keyframes revelarHomeTeia {
+    from {
+        opacity: 0;
+        transform: translateY(26px) scale(0.985);
+        filter: blur(2px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes overlayEntradaTeia {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
 
 /* ==========================================================
    MASCOTE

@@ -115,12 +115,31 @@ form.addEventListener("submit", async function(event) {
 
         mensagem.style.color = "green";
 
+        sessionStorage.setItem("entradaTeia", "1");
 
-        setTimeout(function() {
+        const card = document.querySelector(".center");
+        let navegou = false;
 
+        function irParaHome() {
+            if (navegou) return;
+            navegou = true;
             window.location.href = "home.html";
+        }
 
-        }, 1000);
+        if (card) {
+            document.body.classList.add("saindo-teia-page");
+            card.classList.add("saindo-teia");
+
+            card.addEventListener("animationend", function (e) {
+                if (e.animationName === "puxarTeia") {
+                    irParaHome();
+                }
+            });
+
+            setTimeout(irParaHome, 1300);
+        } else {
+            setTimeout(irParaHome, 1000);
+        }
 
 
     } catch (erro) {

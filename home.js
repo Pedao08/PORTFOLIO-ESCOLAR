@@ -3,6 +3,11 @@ import { supabaseClient } from "./supabase-config.js";
 const saudacaoUsuario = document.getElementById("saudacaoUsuario");
 const btnVoltarLogin = document.getElementById("btnVoltarLogin");
 
+const deveAnimarEntrada = sessionStorage.getItem("entradaTeia") === "1";
+if (deveAnimarEntrada) {
+    document.body.classList.add("entrada-teia-home");
+}
+
 
 // ==========================================
 // PROTEGER A PÁGINA: SÓ ENTRA SE LOGADO
@@ -51,6 +56,10 @@ async function verificarSessao() {
         // 4. Exibir o nome do usuário
         saudacaoUsuario.textContent =
             nome ? `Olá, ${nome}!` : "Olá!";
+
+        if (deveAnimarEntrada) {
+            sessionStorage.removeItem("entradaTeia");
+        }
 
     } catch (erro) {
 

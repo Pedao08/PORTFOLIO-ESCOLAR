@@ -197,22 +197,35 @@ form.addEventListener(
 
             form.reset();
 
+            const destino = data.session ? "home.html" : "index.html";
 
-            setTimeout(() => {
+            if (data.session) {
+                sessionStorage.setItem("entradaTeia", "1");
+            }
 
-                if (data.session) {
+            const card = document.querySelector(".center");
+            let navegou = false;
 
-                    window.location.href =
-                        "home.html";
+            function irParaDestino() {
+                if (navegou) return;
+                navegou = true;
+                window.location.href = destino;
+            }
 
-                } else {
+            if (data.session && card) {
+                document.body.classList.add("saindo-teia-page");
+                card.classList.add("saindo-teia");
 
-                    window.location.href =
-                        "index.html";
+                card.addEventListener("animationend", function (e) {
+                    if (e.animationName === "puxarTeia") {
+                        irParaDestino();
+                    }
+                });
 
-                }
-
-            }, 1500);
+                setTimeout(irParaDestino, 1300);
+            } else {
+                setTimeout(irParaDestino, 1500);
+            }
 
         }
 

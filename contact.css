@@ -157,25 +157,11 @@ body::before {
    ========================================================== */
 
 .perfil {
-    display: flex;
-    align-items: center;
-    gap: 32px;
     border-color: var(--azul);
 }
 
-.foto-perfil img {
-    width: 190px;
-    height: 190px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 4px solid #ffffff;
-    outline: 3px solid var(--vermelho);
-    outline-offset: 3px;
-    box-shadow: 0 0 30px rgba(217, 4, 41, 0.45);
-}
-
 .perfil-info {
-    flex: 1;
+    width: 100%;
 }
 
 .perfil-info h2 {
@@ -486,13 +472,7 @@ footer {
     }
 
     .perfil {
-        flex-direction: column;
         text-align: center;
-    }
-
-    .foto-perfil img {
-        width: 150px;
-        height: 150px;
     }
 }
 

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -75,5 +75,21 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="module" src="auth-check.js"></script>
 <script src="mascote.js"></script>
+<script>
+  (function destacarDiaPPE() {
+    const tabela = document.querySelector(".tabela-ppe");
+    if (!tabela) return;
+
+    const dia = new Date().getDay(); // 0=Dom,1=Seg...5=Sex,6=Sab
+    if (dia < 1 || dia > 5) return;
+
+    tabela.querySelectorAll("tr").forEach((tr) => {
+      const celulas = tr.querySelectorAll("th, td");
+      const celula = celulas[dia]; // col 0 = período, col 1..5 = SEG..SEX
+      if (celula) celula.classList.add("dia-atual");
+    });
+  })();
+</script>
+    <script src="relogio.js"></script>
 </body>
 </html>
